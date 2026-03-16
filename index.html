@@ -1,0 +1,454 @@
+<style>
+.qz6-wrap{font-family:Arial,sans-serif;background:#F8F5FF;color:#1A0A2E;line-height:1.6;font-size:15px;max-width:780px;margin:0 auto;}
+.qz6-hero{background:linear-gradient(135deg,#5B2D8E 0%,#3D1A6E 60%,#1A0A3D 100%);color:#fff;padding:36px 28px 28px;border-radius:12px;margin-bottom:20px;text-align:center;}
+.qz6-hero h1{font-size:24px;font-weight:900;margin:0 0 8px;}
+.qz6-hero h1 span{color:#D4AAFF;}
+.qz6-hero p{font-size:13px;color:rgba(255,255,255,.8);margin:0;}
+.qz6-badge{display:inline-block;background:rgba(212,170,255,.2);border:1px solid rgba(212,170,255,.4);color:#D4AAFF;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:30px;margin-bottom:12px;}
+.qz6-progress-wrap{background:#fff;border:1px solid #E0D0FF;border-radius:10px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:14px;}
+.qz6-progress-bar{flex:1;background:#F0E8FF;border-radius:20px;height:10px;overflow:hidden;}
+.qz6-progress-fill{height:100%;background:linear-gradient(90deg,#5B2D8E,#D4AAFF);border-radius:20px;transition:width .5s ease;}
+.qz6-progress-text{font-size:12px;font-weight:700;color:#3D1A6E;white-space:nowrap;}
+.qz6-card{background:#fff;border:1px solid #E0D0FF;border-radius:14px;padding:24px;margin-bottom:16px;box-shadow:0 2px 14px rgba(91,45,142,.08);display:none;}
+.qz6-card.active{display:block;animation:fadeUp6 .35s ease;}
+@keyframes fadeUp6{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.qz6-num{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;}
+.qz6-num-badge{background:#5B2D8E;color:#fff;font-size:12px;font-weight:900;padding:4px 12px;border-radius:20px;}
+.qz6-num-cat{background:#F0E8FF;color:#3D1A6E;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;}
+.qz6-question{font-size:16px;font-weight:700;color:#1A0A2E;margin-bottom:18px;line-height:1.5;}
+.qz6-options{display:flex;flex-direction:column;gap:10px;}
+.qz6-opt{display:flex;align-items:center;gap:12px;background:#F8F5FF;border:2px solid #E0D0FF;border-radius:10px;padding:13px 16px;cursor:pointer;transition:all .2s;user-select:none;}
+.qz6-opt:hover{border-color:#5B2D8E;background:#F0E8FF;}
+.qz6-opt.correct{border-color:#1A8C5B!important;background:#EDFAF3!important;pointer-events:none;}
+.qz6-opt.incorrect{border-color:#D40000!important;background:#FFEBEB!important;pointer-events:none;}
+.qz6-opt.disabled{pointer-events:none;opacity:.65;}
+.qz6-opt-letter{width:30px;height:30px;border-radius:50%;background:#E0D0FF;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#5B2D8E;flex-shrink:0;transition:all .2s;}
+.qz6-opt.correct .qz6-opt-letter{background:#1A8C5B;color:#fff;}
+.qz6-opt.incorrect .qz6-opt-letter{background:#D40000;color:#fff;}
+.qz6-opt-text{font-size:14px;color:#2A1A3E;line-height:1.4;}
+.qz6-feedback{border-radius:10px;padding:13px 16px;margin-top:14px;font-size:13px;display:none;}
+.qz6-feedback.show{display:flex;gap:10px;align-items:flex-start;}
+.qz6-feedback.ok{background:#EDFAF3;border:1px solid #B8F0D3;color:#1A5C3A;}
+.qz6-feedback.no{background:#FFEBEB;border:1px solid #F7B8B8;color:#7A1A1A;}
+.qz6-feedback-icon{font-size:18px;flex-shrink:0;}
+.qz6-next{display:none;background:#5B2D8E;color:#fff;border:none;border-radius:10px;padding:12px 28px;font-size:14px;font-weight:700;cursor:pointer;margin-top:14px;transition:background .2s;}
+.qz6-next:hover{background:#3D1A6E;}
+.qz6-next.show{display:inline-flex;align-items:center;gap:8px;}
+.qz6-start{text-align:center;padding:20px 0;}
+.qz6-start-icon{font-size:56px;margin-bottom:12px;}
+.qz6-start h2{font-size:20px;font-weight:900;color:#5B2D8E;margin:0 0 8px;}
+.qz6-start p{font-size:13px;color:#3D1A6E;margin:0 0 16px;line-height:1.65;}
+.qz6-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:24px;}
+.qz6-info-card{background:#F0E8FF;border-radius:10px;padding:14px;text-align:center;}
+.qz6-info-card .num{font-size:24px;font-weight:900;color:#5B2D8E;}
+.qz6-info-card .lbl{font-size:11px;color:#3D1A6E;margin-top:2px;}
+.qz6-start-btn{background:#5B2D8E;color:#fff;border:none;border-radius:10px;padding:14px 36px;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s;}
+.qz6-start-btn:hover{background:#3D1A6E;}
+.qz6-result{display:none;text-align:center;padding:20px 0;}
+.qz6-result-circle{width:120px;height:120px;border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.qz6-result-circle .score{font-size:36px;font-weight:900;line-height:1;}
+.qz6-result-circle .total{font-size:14px;font-weight:600;opacity:.85;}
+.qz6-result h2{font-size:20px;font-weight:900;margin:0 0 8px;}
+.qz6-result p{font-size:13px;color:#3D1A6E;margin:0 0 20px;}
+.qz6-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:22px;}
+.qz6-result-item{border-radius:8px;padding:10px;text-align:center;font-size:12px;font-weight:700;}
+.qz6-retry-btn{background:#5B2D8E;color:#fff;border:none;border-radius:10px;padding:13px 32px;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s;}
+.qz6-retry-btn:hover{background:#3D1A6E;}
+.qz6-timer{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#3D1A6E;}
+.qz6-timer-bar{width:60px;background:#F0E8FF;border-radius:10px;height:6px;overflow:hidden;}
+.qz6-timer-fill{height:100%;background:#5B2D8E;border-radius:10px;transition:width .5s linear;}
+</style>
+
+<div class="qz6-wrap">
+
+<!-- HERO -->
+<div class="qz6-hero">
+  <div class="qz6-badge">🧠 Unidad 6 · Curso de Instructores</div>
+  <h1>Quiz: <span>Inteligencia Emocional</span></h1>
+  <p>Pon a prueba tus conocimientos sobre emociones, comunicación y relaciones en el trabajo</p>
+</div>
+
+<!-- PANTALLA DE INICIO -->
+<div class="qz6-card active" id="qz6-inicio">
+  <div class="qz6-start">
+    <div class="qz6-start-icon">🧠</div>
+    <h2>¿Listo para el desafío?</h2>
+
+    <div style="background:#FFFBEB;border:1px solid #F7E6B8;border-radius:10px;padding:14px 16px;margin-bottom:16px;text-align:left;">
+      <p style="font-size:13px;font-weight:700;color:#6C4A1A;margin:0 0 5px;">📌 Importante antes de comenzar</p>
+      <p style="font-size:13px;color:#3A2A00;margin:0;line-height:1.65;">Este quiz es una <strong>herramienta de práctica y autoevaluación</strong>. Su propósito es ayudarte a identificar qué temas dominas y en cuáles puedes reforzar tu conocimiento. El resultado <strong>no cuenta como nota oficial</strong> ni afecta tu aprobación de la unidad — es simplemente un espacio para que practiques con total libertad y confianza.</p>
+    </div>
+
+    <p>Este quiz tiene <strong>15 preguntas</strong> sobre inteligencia emocional — autoconocimiento, control emocional, manejo del estrés, empatía, comunicación, relaciones laborales y crecimiento personal. Lee cada pregunta con calma y selecciona la mejor respuesta.</p>
+    <div class="qz6-info-grid">
+      <div class="qz6-info-card"><div class="num">15</div><div class="lbl">Preguntas</div></div>
+      <div class="qz6-info-card"><div class="num">7</div><div class="lbl">Temas</div></div>
+      <div class="qz6-info-card"><div class="num">10</div><div class="lbl">Aprobación mínima</div></div>
+      <div class="qz6-info-card"><div class="num">♾️</div><div class="lbl">Intentos ilimitados</div></div>
+    </div>
+    <button class="qz6-start-btn" onclick="startQuiz6()">¡Comenzar Quiz! →</button>
+  </div>
+</div>
+
+<!-- BARRA DE PROGRESO -->
+<div class="qz6-progress-wrap" id="qz6-progress-wrap" style="display:none;">
+  <div class="qz6-timer">
+    ⏱️
+    <div class="qz6-timer-bar"><div class="qz6-timer-fill" id="qz6-timer-fill" style="width:100%"></div></div>
+    <span id="qz6-timer-text">30</span>s
+  </div>
+  <div class="qz6-progress-bar"><div class="qz6-progress-fill" id="qz6-pfill" style="width:0%"></div></div>
+  <div class="qz6-progress-text"><span id="qz6-current">0</span> / 15</div>
+</div>
+
+<!-- Q1 -->
+<div class="qz6-card" id="q6-1">
+  <div class="qz6-num"><span class="qz6-num-badge">1 de 15</span><span class="qz6-num-cat">🔍 ¿Qué es la IE?</span></div>
+  <p class="qz6-question">¿Cuántas habilidades principales tiene la inteligencia emocional según el modelo de Goleman?</p>
+  <div class="qz6-options">
+    <div class="qz6-opt" onclick="ans6(this,1,false)"><span class="qz6-opt-letter">A</span><span class="qz6-opt-text">3 habilidades</span></div>
+    <div class="qz6-opt" onclick="ans6(this,1,false)"><span class="qz6-opt-letter">B</span><span class="qz6-opt-text">4 habilidades</span></div>
+    <div class="qz6-opt" onclick="ans6(this,1,true)"><span class="qz6-opt-letter">C</span><span class="qz6-opt-text">5 habilidades</span></div>
+    <div class="qz6-opt" onclick="ans6(this,1,false)"><span class="qz6-opt-letter">D</span><span class="qz6-opt-text">7 habilidades</span></div>
+  </div>
+  <div class="qz6-feedback" id="fb6-1"><span class="qz6-feedback-icon"></span><span id="fb6-1-text"></span></div>
+  <button class="qz6-next" id="next6-1" onclick="nextQ6(2)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q2 -->
+<div class="qz6-card" id="q6-2">
+  <div class="qz6-num"><span class="qz6-num-badge">2 de 15</span><span class="qz6-num-cat">🔍 ¿Qué es la IE?</span></div>
+  <p class="qz6-question">¿La inteligencia emocional se puede aprender y desarrollar a lo largo de la vida?</p>
+  <div class="qz6-options">
+    <div class="qz6-opt" onclick="ans6(this,2,false)"><span class="qz6-opt-letter">A</span><span class="qz6-opt-text">No, es un rasgo fijo con el que se nace</span></div>
+    <div class="qz6-opt" onclick="ans6(this,2,false)"><span class="qz6-opt-letter">B</span><span class="qz6-opt-text">Solo se puede desarrollar durante la infancia</span></div>
+    <div class="qz6-opt" onclick="ans6(this,2,true)"><span class="qz6-opt-letter">C</span><span class="qz6-opt-text">Sí, es una habilidad que se entrena con práctica consciente a cualquier edad</span></div>
+    <div class="qz6-opt" onclick="ans6(this,2,false)"><span class="qz6-opt-letter">D</span><span class="qz6-opt-text">Solo las personas muy inteligentes pueden desarrollarla</span></div>
+  </div>
+  <div class="qz6-feedback" id="fb6-2"><span class="qz6-feedback-icon"></span><span id="fb6-2-text"></span></div>
+  <button class="qz6-next" id="next6-2" onclick="nextQ6(3)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q3 -->
+<div class="qz6-card" id="q6-3">
+  <div class="qz6-num"><span class="qz6-num-badge">3 de 15</span><span class="qz6-num-cat">😤 Emociones al Volante</span></div>
+  <p class="qz6-question">Un instructor que conduce con voz tensa y se agarra del tablero durante la práctica, ¿qué efecto genera en el alumno?</p>
+  <div class="qz6-options">
+    <div class="qz6-opt" onclick="ans6(this,3,false)"><span class="qz6-opt-letter">A</span><span class="qz6-opt-text">El alumno se concentra más al ver que el instructor está atento</span></div>
+    <div class="qz6-opt" onclick="ans6(this,3,true)"><span class="qz6-opt-letter">B</span><span class="qz6-opt-text">El alumno se pone más nervioso y comete más errores</span></div>
+    <div class="qz6-opt" onclick="ans6(this,3,false)"><span class="qz6-opt-letter">C</span><span class="qz6-opt-text">No tiene ningún efecto en el rendimiento del alumno</span></div>
+    <div class="qz6-opt" onclick="ans6(this,3,false)"><span class="qz6-opt-letter">D</span><span class="qz6-opt-text">El alumno aprende más rápido bajo presión</span></div>
+  </div>
+  <div class="qz6-feedback" id="fb6-3"><span class="qz6-feedback-icon"></span><span id="fb6-3-text"></span></div>
+  <button class="qz6-next" id="next6-3" onclick="nextQ6(4)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q4 -->
+<div class="qz6-card" id="q6-4">
+  <div class="qz6-num"><span class="qz6-num-badge">4 de 15</span><span class="qz6-num-cat">😤 Emociones al Volante</span></div>
+  <p class="qz6-question">¿Cuál es la técnica más efectiva para reducir el enojo al volante casi de inmediato?</p>
+  <div class="qz6-options">
+    <div class="qz6-opt" onclick="ans6(this,4,false)"><span class="qz6-opt-letter">A</span><span class="qz6-opt-text">Subir el volumen de la música para distraerse</span></div>
+    <div class="qz6-opt" onclick="ans6(this,4,false)"><span class="qz6-opt-letter">B</span><span class="qz6-opt-text">Acelerar para alejarse del vehículo que nos molestó</span></div>
+    <div class="qz6-opt" onclick="ans6(this,4,true)"><span class="qz6-opt-letter">C</span><span class="qz6-opt-text">Respiración abdominal controlada — inhalar 4s, mantener 2s, exhalar 6s</span></div>
+    <div class="qz6-opt" onclick="ans6(this,4,false)"><span class="qz6-opt-letter">D</span><span class="qz6-opt-text">Tocar la bocina para liberar la tensión</span></div>
+  </div>
+  <div class="qz6-feedback" id="fb6-4"><span class="qz6-feedback-icon"></span><span id="fb6-4-text"></span></div>
+  <button class="qz6-next" id="next6-4" onclick="nextQ6(5)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q5 -->
+<div class="qz6-card" id="q6-5">
+  <div class="qz6-num"><span class="qz6-num-badge">5 de 15</span><span class="qz6-num-cat">🌬️ Estrés y Ansiedad</span></div>
+  <p class="qz6-question">¿Cuál de estas señales indica que el estrés crónico está afectando el trabajo del instructor?</p>
+  <div class="qz6-options">
+    <div class="qz6-opt" onclick="ans6(this,5,false)"><span class="qz6-opt-letter">A</span><span class="qz6-opt-text">Sentir energía extra antes de comenzar las clases</span></div>
+    <div class="qz6-opt" onclick="ans6(this,5,true)"><span class="qz6-opt-letter">B</span><span class="qz6-opt-text">Irritabilidad sin razón aparente y ganas de evitar a los alumnos</span></div>
+    <div class="qz6-opt" onclick="ans6(this,5,false)"><span class="qz6-opt-letter">C</span><span class="qz6-opt-text">Cansancio normal al final de la jornada laboral</span></div>
+    <div class="qz6-opt" onclick="ans6(this,5,false)"><span class="qz6-opt-letter">D</span><span class="qz6-opt-text">Concentración elevada durante las prácticas de manejo</span></div>
+  </div>
+  <div class="qz6-feedback" id="fb6-5"><span class="qz6-feedback-icon"></span><span id="fb6-5-text"></span></div>
+  <button class="qz6-next" id="next6-5" onclick="nextQ6(6)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q6 -->
+<div class="qz6-card" id="q6-6">
+  <div class="qz6-num"><span class="qz6-num-badge">6 de 15</span><span class="qz6-num-cat">🌬️ Estrés y Ansiedad</span></div>
+  <p class="qz6-question">Un alumno llega a clase llorando porque falleció un familiar. ¿Cuál es la acción más correcta del instructor?</p>
+  <div class="qz6-options">
+    <div class="qz6-opt" onclick="ans6(this,6,false)"><span class="qz6-opt-letter">A</span><span class="qz6-opt-text">Iniciar la clase normalmente para distraer al alumno del dolor</span></div>
+    <div class="qz6-opt" onclick="ans6(this,6,false)"><span class="qz6-opt-letter">B</span><span class="qz6-opt-text">Decirle "tienes que ser fuerte y seguir adelante"</span></div>
+    <div class="qz6-opt" onclick="ans6(this,6,true)"><span class="qz6-opt-letter">C</span><span class="qz6-opt-text">No iniciar la práctica, crear un espacio seguro, escuchar sin juzgar y reprogramar la clase</span></div>
+    <div class="qz6-opt" onclick="ans6(this,6,false)"><span class="qz6-opt-letter">D</span><span class="qz6-opt-text">Pedirle que regrese cuando esté mejor sin darle más atención</span></div>
+  </div>
+  <div class="qz6-feedback" id="fb6-6"><span class="qz6-feedback-icon"></span><span id="fb6-6-text"></span></div>
+  <button class="qz6-next" id="next6-6" onclick="nextQ6(7)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q7 -->
+<div class="qz6-card" id="q6-7">
+  <div class="qz6-num"><span class="qz6-num-badge">7 de 15</span><span class="qz6-num-cat">❤️ Empatía</span></div>
+  <p class="qz6-question">¿Cuál es la forma correcta de dar retroalimentación empática a un alumno tras cometer un error?</p>
+  <div class="qz6-options">
+    <div class="qz6-opt" onclick="ans6(this,7,false)"><span class="qz6-opt-letter">A</span><span class="qz6-opt-text">Primero describir todos los errores y al final decir algo positivo</span></div>
+    <div class="qz6-opt" onclick="ans6(this,7,true)"><span class="qz6-opt-letter">B</span><span class="qz6-opt-text">Comenzar por algo positivo, describir el error con precisión y dar una instrucción clara de mejora</span></div>
+    <div class="qz6-opt" onclick="ans6(this,7,false)"><span class="qz6-opt-letter">C</span><span class="qz6-opt-text">Esperar al final de todas las clases para acumular la retroalimentación</span></div>
+    <div class="qz6-opt" onclick="ans6(this,7,false)"><span class="qz6-opt-letter">D</span><span class="qz6-opt-text">Decirle al alumno que es "descuidado" para que tome consciencia del error</span></div>
+  </div>
+  <div class="qz6-feedback" id="fb6-7"><span class="qz6-feedback-icon"></span><span id="fb6-7-text"></span></div>
+  <button class="qz6-next" id="next6-7" onclick="nextQ6(8)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q8 -->
+<div class="qz6-card" id="q6-8">
+  <div class="qz6-num"><span class="qz6-num-badge">8 de 15</span><span class="qz6-num-cat">❤️ Empatía</span></div>
+  <p class="qz6-question">Un alumno comete el mismo error varias veces. ¿Cuál es la respuesta más emocionalmente inteligente?</p>
+  <div class="qz6-options">
+    <div class="qz6-opt" onclick="ans6(this,8,false)"><span class="qz6-opt-letter">A</span><span class="qz6-opt-text">Decirle que los otros alumnos ya dominan esa habilidad</span></div>
+    <div class="qz6-opt" onclick="ans6(this,8,false)"><span class="qz6-opt-letter">B</span><span class="qz6-opt-text">Repetir la misma explicación con más volumen de voz</span></div>
+    <div class="qz6-opt" onclick="ans6(this,8,true)"><span class="qz6-opt-letter">C</span><span class="qz6-opt-text">Probar un método diferente de enseñanza adaptado al alumno</span></div>
+    <div class="qz6-opt" onclick="ans6(this,8,false)"><span class="qz6-opt-letter">D</span><span class="qz6-opt-text">Suspender la clase y reportar al alumno como no apto</span></div>
+  </div>
+  <div class="qz6-feedback" id="fb6-8"><span class="qz6-feedback-icon"></span><span id="fb6-8-text"></span></div>
+  <button class="qz6-next" id="next6-8" onclick="nextQ6(9)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q9 -->
+<div class="qz6-card" id="q6-9">
+  <div class="qz6-num"><span class="qz6-num-badge">9 de 15</span><span class="qz6-num-cat">👥 Relaciones Laborales</span></div>
+  <p class="qz6-question">Si tienes un conflicto con un compañero de trabajo, ¿cuál es la acción más emocionalmente inteligente?</p>
+  <div class="qz6-options">
+    <div class="qz6-opt" onclick="ans6(this,9,false)"><span class="qz6-opt-letter">A</span><span class="qz6-opt-text">Comentar la situación con otros compañeros para buscar apoyo</span></div>
+    <div class="qz6-opt" onclick="ans6(this,9,false)"><span class="qz6-opt-letter">B</span><span class="qz6-opt-text">Ignorar el problema esperando que se solucione solo con el tiempo</span></div>
+    <div class="qz6-opt" onclick="ans6(this,9,true)"><span class="qz6-opt-letter">C</span><span class="qz6-opt-text">Hablar directamente con esa persona en el momento y lugar adecuados</span></div>
+    <div class="qz6-opt" onclick="ans6(this,9,false)"><span class="qz6-opt-letter">D</span><span class="qz6-opt-text">Reportar de inmediato a la dirección sin hablar antes con el colega</span></div>
+  </div>
+  <div class="qz6-feedback" id="fb6-9"><span class="qz6-feedback-icon"></span><span id="fb6-9-text"></span></div>
+  <button class="qz6-next" id="next6-9" onclick="nextQ6(10)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q10 -->
+<div class="qz6-card" id="q6-10">
+  <div class="qz6-num"><span class="qz6-num-badge">10 de 15</span><span class="qz6-num-cat">👥 Relaciones Laborales</span></div>
+  <p class="qz6-question">¿Cuál de estos comportamientos daña más el ambiente de trabajo entre instructores?</p>
+  <div class="qz6-options">
+    <div class="qz6-opt" onclick="ans6(this,10,false)"><span class="qz6-opt-letter">A</span><span class="qz6-opt-text">Llegar puntual y cumplir los horarios acordados</span></div>
+    <div class="qz6-opt" onclick="ans6(this,10,false)"><span class="qz6-opt-letter">B</span><span class="qz6-opt-text">Pedir ayuda cuando se tiene una duda o dificultad</span></div>
+    <div class="qz6-opt" onclick="ans6(this,10,true)"><span class="qz6-opt-letter">C</span><span class="qz6-opt-text">Generar rumores y chismes sobre los compañeros</span></div>
+    <div class="qz6-opt" onclick="ans6(this,10,false)"><span class="qz6-opt-letter">D</span><span class="qz6-opt-text">Reconocer y felicitar el buen trabajo de un colega</span></div>
+  </div>
+  <div class="qz6-feedback" id="fb6-10"><span class="qz6-feedback-icon"></span><span id="fb6-10-text"></span></div>
+  <button class="qz6-next" id="next6-10" onclick="nextQ6(11)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q11 -->
+<div class="qz6-card" id="q6-11">
+  <div class="qz6-num"><span class="qz6-num-badge">11 de 15</span><span class="qz6-num-cat">💬 Comunicación</span></div>
+  <p class="qz6-question">¿Qué porcentaje de la comunicación corresponde al lenguaje corporal — gestos, postura y expresión facial?</p>
+  <div class="qz6-options">
+    <div class="qz6-opt" onclick="ans6(this,11,false)"><span class="qz6-opt-letter">A</span><span class="qz6-opt-text">7%</span></div>
+    <div class="qz6-opt" onclick="ans6(this,11,false)"><span class="qz6-opt-letter">B</span><span class="qz6-opt-text">38%</span></div>
+    <div class="qz6-opt" onclick="ans6(this,11,true)"><span class="qz6-opt-letter">C</span><span class="qz6-opt-text">55%</span></div>
+    <div class="qz6-opt" onclick="ans6(this,11,false)"><span class="qz6-opt-letter">D</span><span class="qz6-opt-text">70%</span></div>
+  </div>
+  <div class="qz6-feedback" id="fb6-11"><span class="qz6-feedback-icon"></span><span id="fb6-11-text"></span></div>
+  <button class="qz6-next" id="next6-11" onclick="nextQ6(12)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q12 -->
+<div class="qz6-card" id="q6-12">
+  <div class="qz6-num"><span class="qz6-num-badge">12 de 15</span><span class="qz6-num-cat">💬 Comunicación</span></div>
+  <p class="qz6-question">¿Cuál de estos es un ejemplo de comunicación ASERTIVA?</p>
+  <div class="qz6-options">
+    <div class="qz6-opt" onclick="ans6(this,12,false)"><span class="qz6-opt-letter">A</span><span class="qz6-opt-text">Decir "todo está bien" cuando en realidad no lo está</span></div>
+    <div class="qz6-opt" onclick="ans6(this,12,false)"><span class="qz6-opt-letter">B</span><span class="qz6-opt-text">Alzar la voz para que el otro entienda la importancia del mensaje</span></div>
+    <div class="qz6-opt" onclick="ans6(this,12,true)"><span class="qz6-opt-letter">C</span><span class="qz6-opt-text">Expresar lo que piensas con respeto, escuchando también al otro</span></div>
+    <div class="qz6-opt" onclick="ans6(this,12,false)"><span class="qz6-opt-letter">D</span><span class="qz6-opt-text">Interrumpir al otro cuando se considera que está equivocado</span></div>
+  </div>
+  <div class="qz6-feedback" id="fb6-12"><span class="qz6-feedback-icon"></span><span id="fb6-12-text"></span></div>
+  <button class="qz6-next" id="next6-12" onclick="nextQ6(13)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q13 -->
+<div class="qz6-card" id="q6-13">
+  <div class="qz6-num"><span class="qz6-num-badge">13 de 15</span><span class="qz6-num-cat">🌱 Crecimiento Personal</span></div>
+  <p class="qz6-question">¿Qué es el síndrome de burnout o agotamiento profesional?</p>
+  <div class="qz6-options">
+    <div class="qz6-opt" onclick="ans6(this,13,false)"><span class="qz6-opt-letter">A</span><span class="qz6-opt-text">El cansancio normal que se siente al final de la jornada laboral</span></div>
+    <div class="qz6-opt" onclick="ans6(this,13,true)"><span class="qz6-opt-letter">B</span><span class="qz6-opt-text">Agotamiento extremo físico, emocional y mental por estrés laboral prolongado sin recuperación</span></div>
+    <div class="qz6-opt" onclick="ans6(this,13,false)"><span class="qz6-opt-letter">C</span><span class="qz6-opt-text">Una enfermedad física causada exclusivamente por trabajar al aire libre</span></div>
+    <div class="qz6-opt" onclick="ans6(this,13,false)"><span class="qz6-opt-letter">D</span><span class="qz6-opt-text">La motivación extra que se siente al inicio de un nuevo empleo</span></div>
+  </div>
+  <div class="qz6-feedback" id="fb6-13"><span class="qz6-feedback-icon"></span><span id="fb6-13-text"></span></div>
+  <button class="qz6-next" id="next6-13" onclick="nextQ6(14)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q14 -->
+<div class="qz6-card" id="q6-14">
+  <div class="qz6-num"><span class="qz6-num-badge">14 de 15</span><span class="qz6-num-cat">🌱 Crecimiento Personal</span></div>
+  <p class="qz6-question">¿Cuál es la diferencia clave entre la mentalidad fija y la mentalidad de crecimiento?</p>
+  <div class="qz6-options">
+    <div class="qz6-opt" onclick="ans6(this,14,false)"><span class="qz6-opt-letter">A</span><span class="qz6-opt-text">La mentalidad fija pertenece a personas más inteligentes</span></div>
+    <div class="qz6-opt" onclick="ans6(this,14,false)"><span class="qz6-opt-letter">B</span><span class="qz6-opt-text">La mentalidad de crecimiento solo aplica a personas jóvenes</span></div>
+    <div class="qz6-opt" onclick="ans6(this,14,true)"><span class="qz6-opt-letter">C</span><span class="qz6-opt-text">La mentalidad de crecimiento ve los errores como oportunidades de aprender; la fija los ve como fracasos</span></div>
+    <div class="qz6-opt" onclick="ans6(this,14,false)"><span class="qz6-opt-letter">D</span><span class="qz6-opt-text">No existe diferencia real entre ambas en el trabajo diario</span></div>
+  </div>
+  <div class="qz6-feedback" id="fb6-14"><span class="qz6-feedback-icon"></span><span id="fb6-14-text"></span></div>
+  <button class="qz6-next" id="next6-14" onclick="nextQ6(15)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q15 -->
+<div class="qz6-card" id="q6-15">
+  <div class="qz6-num"><span class="qz6-num-badge">15 de 15</span><span class="qz6-num-cat">🌱 Crecimiento Personal</span></div>
+  <p class="qz6-question">¿Cuál de estos hábitos caracteriza a un instructor con alta inteligencia emocional?</p>
+  <div class="qz6-options">
+    <div class="qz6-opt" onclick="ans6(this,15,false)"><span class="qz6-opt-letter">A</span><span class="qz6-opt-text">Nunca pedir retroalimentación para no mostrar inseguridad</span></div>
+    <div class="qz6-opt" onclick="ans6(this,15,false)"><span class="qz6-opt-letter">B</span><span class="qz6-opt-text">Evitar el descanso para demostrar compromiso con el trabajo</span></div>
+    <div class="qz6-opt" onclick="ans6(this,15,false)"><span class="qz6-opt-letter">C</span><span class="qz6-opt-text">Considerar que ya sabe suficiente y no necesita seguir aprendiendo</span></div>
+    <div class="qz6-opt" onclick="ans6(this,15,true)"><span class="qz6-opt-letter">D</span><span class="qz6-opt-text">Autoevaluarse regularmente, cuidarse y buscar formación continua</span></div>
+  </div>
+  <div class="qz6-feedback" id="fb6-15"><span class="qz6-feedback-icon"></span><span id="fb6-15-text"></span></div>
+  <button class="qz6-next" id="next6-15" onclick="showResult6()">Ver mis resultados 🏁</button>
+</div>
+
+<!-- RESULTADO FINAL -->
+<div class="qz6-card" id="qz6-result-card">
+  <div class="qz6-result" id="qz6-result">
+    <div class="qz6-result-circle" id="result6-circle"></div>
+    <h2 id="result6-title"></h2>
+    <p id="result6-msg"></p>
+    <div class="qz6-result-grid" id="result6-grid"></div>
+    <button class="qz6-retry-btn" onclick="retryQuiz6()">🔄 Intentar de nuevo</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+var score6=0,answers6={},timerInterval6=null,timeLeft6=30;
+
+var fb6={
+  1:{ok:"✅ ¡Correcto! Las 5 habilidades son: autoconocimiento, autocontrol, motivación, empatía y habilidades sociales.",no:"❌ Incorrecto. Goleman identificó 5 habilidades: autoconocimiento, autocontrol, motivación, empatía y habilidades sociales."},
+  2:{ok:"✅ ¡Correcto! La IE es una habilidad que se entrena y mejora con práctica consciente a cualquier edad.",no:"❌ Incorrecto. La inteligencia emocional se puede desarrollar a cualquier edad — no es un rasgo fijo."},
+  3:{ok:"✅ ¡Correcto! La tensión del instructor se transmite al alumno directamente, aumentando su nerviosismo y errores.",no:"❌ Incorrecto. El alumno percibe la tensión del instructor y esto lo pone más nervioso, afectando su desempeño."},
+  4:{ok:"✅ ¡Correcto! La respiración abdominal activa el sistema parasimpático y reduce el enojo en segundos.",no:"❌ Incorrecto. La técnica más efectiva es la respiración abdominal controlada — inhalar 4s, mantener 2s, exhalar 6s."},
+  5:{ok:"✅ ¡Correcto! La irritabilidad sin causa y las ganas de evitar a los alumnos son señales claras de estrés crónico.",no:"❌ Incorrecto. Las señales de estrés crónico incluyen irritabilidad, pérdida de motivación y ganas de evitar el trabajo."},
+  6:{ok:"✅ ¡Correcto! Un alumno en crisis emocional no está en condiciones de conducir — la clase puede esperar, la persona no.",no:"❌ Incorrecto. La regla fundamental es: la clase puede esperar, la persona no. Hay que escuchar y reprogramar."},
+  7:{ok:"✅ ¡Correcto! La retroalimentación empática empieza por lo positivo, describe el error con precisión y da la instrucción de mejora.",no:"❌ Incorrecto. La secuencia correcta es: reconocer lo positivo → describir el error → dar instrucción de mejora."},
+  8:{ok:"✅ ¡Correcto! Si el alumno no aprende con el método actual, el instructor debe adaptar su forma de enseñar.",no:"❌ Incorrecto. Si un alumno no avanza, hay que cambiar el método — no al alumno."},
+  9:{ok:"✅ ¡Correcto! Hablar directamente con la persona involucrada es siempre la acción más honesta e inteligente.",no:"❌ Incorrecto. La solución más inteligente es hablar directamente con el colega en el momento y lugar apropiados."},
+  10:{ok:"✅ ¡Correcto! El chisme y los rumores destruyen la confianza y generan un ambiente laboral tóxico.",no:"❌ Incorrecto. Los rumores y el chisme son el comportamiento más dañino para el ambiente laboral del equipo."},
+  11:{ok:"✅ ¡Correcto! El 55% de la comunicación es lenguaje corporal, 38% el tono de voz y solo 7% las palabras.",no:"❌ Incorrecto. El lenguaje corporal representa el 55% de la comunicación — es el elemento más importante."},
+  12:{ok:"✅ ¡Correcto! La comunicación asertiva expresa lo que piensas con respeto y también escucha al otro.",no:"❌ Incorrecto. La asertividad significa expresar lo que piensas con respeto mutuo — ni agresivo ni pasivo."},
+  13:{ok:"✅ ¡Correcto! El burnout es agotamiento extremo por estrés prolongado sin suficiente recuperación.",no:"❌ Incorrecto. El burnout es un estado de agotamiento extremo — físico, emocional y mental — por estrés laboral crónico."},
+  14:{ok:"✅ ¡Correcto! La mentalidad de crecimiento convierte los errores en aprendizaje; la fija los ve como fracasos definitivos.",no:"❌ Incorrecto. La diferencia clave es cómo se interpretan los errores: como aprendizaje (crecimiento) o como fracasos (fija)."},
+  15:{ok:"✅ ¡Correcto! Los instructores con alta IE se autoevalúan, se cuidan y buscan formación continua con humildad.",no:"❌ Incorrecto. Un instructor emocionalmente inteligente practica la autoevaluación, el autocuidado y la formación continua."}
+};
+
+function startQuiz6(){
+  document.getElementById('qz6-inicio').classList.remove('active');
+  document.getElementById('qz6-progress-wrap').style.display='flex';
+  showQ6(1);
+}
+
+function showQ6(n){
+  document.getElementById('q6-'+n).classList.add('active');
+  document.getElementById('qz6-pfill').style.width=Math.round(((n-1)/15)*100)+'%';
+  document.getElementById('qz6-current').textContent=n-1;
+  startTimer6(n);
+}
+
+function startTimer6(n){
+  clearInterval(timerInterval6);
+  timeLeft6=30;
+  document.getElementById('qz6-timer-fill').style.width='100%';
+  document.getElementById('qz6-timer-fill').style.background='#5B2D8E';
+  document.getElementById('qz6-timer-text').textContent=30;
+  timerInterval6=setInterval(function(){
+    timeLeft6--;
+    document.getElementById('qz6-timer-fill').style.width=((timeLeft6/30)*100)+'%';
+    document.getElementById('qz6-timer-text').textContent=timeLeft6;
+    if(timeLeft6<=10){document.getElementById('qz6-timer-fill').style.background='#D40000';}
+    if(timeLeft6<=0){clearInterval(timerInterval6);timeExpired6(n);}
+  },1000);
+}
+
+function timeExpired6(n){
+  document.querySelectorAll('#q6-'+n+' .qz6-opt').forEach(function(o){o.classList.add('disabled');});
+  answers6[n]=false;
+  var fb=document.getElementById('fb6-'+n);
+  fb.className='qz6-feedback show no';
+  fb.querySelector('.qz6-feedback-icon').textContent='⏰';
+  document.getElementById('fb6-'+n+'-text').textContent='¡Se acabó el tiempo! '+fb6[n].no.replace('❌ Incorrecto. ','');
+  document.getElementById('next6-'+n).classList.add('show');
+}
+
+function ans6(el,n,correct){
+  if(answers6[n]!==undefined)return;
+  clearInterval(timerInterval6);
+  answers6[n]=correct;
+  if(correct)score6++;
+  el.parentElement.querySelectorAll('.qz6-opt').forEach(function(o){o.classList.add('disabled');});
+  el.classList.add(correct?'correct':'incorrect');
+  var fb=document.getElementById('fb6-'+n);
+  fb.className='qz6-feedback show '+(correct?'ok':'no');
+  fb.querySelector('.qz6-feedback-icon').textContent=correct?'✅':'❌';
+  document.getElementById('fb6-'+n+'-text').textContent=correct?fb6[n].ok:fb6[n].no;
+  document.getElementById('next6-'+n).classList.add('show');
+}
+
+function nextQ6(n){
+  document.getElementById('q6-'+(n-1)).classList.remove('active');
+  showQ6(n);
+}
+
+function showResult6(){
+  clearInterval(timerInterval6);
+  document.getElementById('q6-15').classList.remove('active');
+  document.getElementById('qz6-progress-wrap').style.display='none';
+  document.getElementById('qz6-result-card').classList.add('active');
+  document.getElementById('qz6-result').style.display='block';
+  var color=score6>=13?'#5B2D8E':score6>=10?'#1A5C3A':'#D40000';
+  var bg=score6>=13?'#F0E8FF':score6>=10?'#EDFAF3':'#FFEBEB';
+  document.getElementById('result6-circle').style.cssText='background:'+bg+';border:4px solid '+color+';';
+  document.getElementById('result6-circle').innerHTML='<div class="score" style="color:'+color+'">'+score6+'</div><div class="total" style="color:'+color+'">de 15</div>';
+  var t=document.getElementById('result6-title');
+  var m=document.getElementById('result6-msg');
+  if(score6>=13){t.textContent='🏆 ¡Excelente inteligencia emocional!';t.style.color='#5B2D8E';m.textContent='Tienes un dominio sobresaliente de estos conceptos. ¡Eres un instructor emocionalmente muy preparado!';}
+  else if(score6>=10){t.textContent='✅ ¡Aprobado!';t.style.color='#1A5C3A';m.textContent='Buen manejo de los temas de inteligencia emocional. Repasa las secciones donde tuviste más dificultad.';}
+  else{t.textContent='📚 Sigue practicando';t.style.color='#D40000';m.textContent='Te recomendamos repasar la Unidad 6 de Inteligencia Emocional e intentarlo de nuevo con calma.';}
+  var cats=[
+    {name:'¿Qué es la IE?',q:[1,2],icon:'🔍'},
+    {name:'Emociones al Volante',q:[3,4],icon:'😤'},
+    {name:'Estrés y Ansiedad',q:[5,6],icon:'🌬️'},
+    {name:'Empatía',q:[7,8],icon:'❤️'},
+    {name:'Rel. Laborales',q:[9,10],icon:'👥'},
+    {name:'Comunicación',q:[11,12],icon:'💬'},
+    {name:'Crecimiento',q:[13,14,15],icon:'🌱'}
+  ];
+  var grid=document.getElementById('result6-grid');
+  grid.innerHTML='';
+  cats.forEach(function(cat){
+    var correct=cat.q.filter(function(q){return answers6[q]===true;}).length;
+    var ok=correct===cat.q.length;
+    var div=document.createElement('div');
+    div.className='qz6-result-item';
+    div.style.cssText='background:'+(ok?'#F0E8FF':'#FFF3E0')+';border:1px solid '+(ok?'#C8A8FF':'#FFD0A0')+';color:'+(ok?'#3D1A6E':'#944A00')+';';
+    div.innerHTML=cat.icon+'<br>'+cat.name+'<br><strong>'+correct+'/'+cat.q.length+'</strong>';
+    grid.appendChild(div);
+  });
+}
+
+function retryQuiz6(){
+  score6=0;answers6={};
+  clearInterval(timerInterval6);
+  document.querySelectorAll('.qz6-card').forEach(function(c){c.classList.remove('active');});
+  document.querySelectorAll('.qz6-opt').forEach(function(o){o.className='qz6-opt';o.style.pointerEvents='';});
+  document.querySelectorAll('.qz6-feedback').forEach(function(f){f.className='qz6-feedback';});
+  document.querySelectorAll('.qz6-next').forEach(function(b){b.className='qz6-next';});
+  document.getElementById('qz6-result').style.display='none';
+  document.getElementById('qz6-timer-fill').style.background='#5B2D8E';
+  document.getElementById('qz6-inicio').classList.add('active');
+  document.getElementById('qz6-progress-wrap').style.display='none';
+}
+</script>
